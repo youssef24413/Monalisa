@@ -1,0 +1,179 @@
+<script>
+const products = [{"key": "p1", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "روح فان غوخ", "nameEn": "Van Gogh's Soul", "desc": "إعادة تفسير فريدة لبورتريه فان غوخ بأسلوب نقطي دائري — ألوان زرقاء عميقة تعكس صراع العبقرية الداخلية. أكريليك على كانفاس.", "price": 8500, "original": 12000, "discount": 29}, {"key": "p2", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "رسالة في ضوء الشمعة", "nameEn": "Letter by Candlelight", "desc": "امرأة بفستان عصر النهضة تقرأ رسالة سرية على ضوء شمعتين — الدفء والغموض في لحظة صامتة مليئة بالمشاعر. زيت على كانفاس.", "price": 15000, "original": 20000, "discount": 25}, {"key": "p3", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "بنت الشرق", "nameEn": "Daughter of the East", "desc": "بورتريه شرقي بالألوان المائية — المرأة بالطرحة الحمراء والزي المطرز تحمل إبريقاً أبيض، نافذة الضوء تفصل بين عالمين.", "price": 5500, "original": 7500, "discount": 27}, {"key": "p4", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "نور في الظلام", "nameEn": "Light in the Dark", "desc": "فتاة تحمل شمعة وحيدة في ليل أسود — شعرها الذهبي يتوهج كالنار. تعبيرية تجريدية عن الأمل والصمود وسط العتمة.", "price": 6800, "original": 9000, "discount": 24}, {"key": "p5", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "ربيع باريسي", "nameEn": "Parisian Spring", "desc": "بورتريه انطباعي بأسلوب مونيه — امرأة بقبعة القش أمام حديقة مزهرة. ضربات الفرشاة الطازجة تجسد نعومة الربيع.", "price": 4800, "original": 6500, "discount": 26}, {"key": "p6", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "مسودة العاشقة", "nameEn": "The Lover's Draft", "desc": "لوحة في مرحلة السيبيا الجميلة — الخطوط الأولى قبل أن تكتمل الألوان. تحتفي بجمال الأثر الأول للفرشاة.", "price": 3200, "original": 4500, "discount": 29}, {"key": "p7", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "ميزان الحقيقة", "nameEn": "Scale of Truth", "desc": "لوحة رمزية عميقة: ربة العدالة المعصوبة بين الأطفال الثلاثة — الحلم والخوف والبراءة. الميزان يحمل قلباً لا ذهباً.", "price": 18000, "original": 25000, "discount": 28}, {"key": "p8", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "حصان النجوم", "nameEn": "Starry Shore", "desc": "بأسلوب يستلهم فان غوخ — حصان أسود أنيق على شاطئ ذهبي تحت سماء دوامية. التناقض بين العنفوان والجمال الطبيعي.", "price": 7200, "original": 10000, "discount": 28}, {"key": "p9", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "لوتس الروح", "nameEn": "Lotus Soul", "desc": "امرأة في حضن زهرة اللوتس تشم زهرة صغيرة — الريشة الذهبية في صدرها ترمز للإبداع والشعر الأسود يحيط بها كالليل.", "price": 9500, "original": 13000, "discount": 27}, {"key": "p10", "cat": "artwork", "catLabel": "لوحات يدوية", "nameAr": "عروس الظل", "nameEn": "Bride of Shadow", "desc": "بورتريه رمادي بتقنية الهايبر ريلزم — امرأة بطرحة دانتيل بهدوء ملكي. الرمادي هنا ليس غياب اللون بل لون النبل المطلق.", "price": 12000, "original": 16000, "discount": 25}, {"key": "p11", "cat": "photo", "catLabel": "تصوير فوتوغرافي", "nameAr": "موكب الفرسان", "nameEn": "The Riders' Procession", "desc": "مشهد ملحمي من قلب الريف المصري — فرسان بجلاليب على خيول داكنة في درب طيني. صرخة هوية وذاكرة جماعية.", "price": 6500, "original": 8500, "discount": 24}, {"key": "p12", "cat": "decor", "catLabel": "ديكور", "nameAr": "حضارة على الكارتون", "nameEn": "Civilization on Cardboard", "desc": "ثلاثية فرعونية ضخمة — هيروغليفية وقطة مقدسة وعائلة فرعونية. تحتفي بأقدم حضارة في التاريخ بأسلوب معاصر جريء.", "price": 22000, "original": 30000, "discount": 27}, {"key": "p13", "cat": "decor", "catLabel": "ديكور", "nameAr": "نحت الروح", "nameEn": "Soul Carving", "desc": "منحوتة بارزة على خشب طبيعي — وجه مجرد ويد تمتد في حركة تجريدية مبهمة. احتضان أم توداع؟", "price": 4500, "original": 6000, "discount": 25}];
+const productImages = {"p1": "BASE64_IMAGE", "p2": "BASE64_IMAGE", "p3": "BASE64_IMAGE", "p4": "BASE64_IMAGE", "p5": "BASE64_IMAGE", "p6": "BASE64_IMAGE", "p7": "BASE64_IMAGE", "p8": "BASE64_IMAGE", "p9": "BASE64_IMAGE", "p10": "BASE64_IMAGE", "p11": "BASE64_IMAGE", "p12": "BASE64_IMAGE", "p13": "BASE64_IMAGE"};
+
+// ── PAGE ROUTING ──
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // show newsletter + footer on all pages
+}
+
+// ── MOBILE NAV ──
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ── PRODUCTS ──
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  if(!grid) return;
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${productImages[p.key]}" alt="${p.nameAr}" loading="lazy">
+        <div class="img-overlay"></div>
+        ${p.discount ? `<div class="discount-badge">−${p.discount}%</div>` : ''}
+        <button class="wishlist-btn" data-wished="0">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.catLabel}</div>
+        <div class="product-name-ar">${p.nameAr}</div>
+        <div class="product-name-en">${p.nameEn}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="prices">
+            <span class="price-original">${p.original.toLocaleString()} ج.م</span>
+            <span class="price-final">${p.price.toLocaleString()}<span> ج.م</span></span>
+          </div>
+          <button class="add-btn" onclick="addToCart('${p.key}')">+ أضف</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  // wishlist
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const w = btn.dataset.wished === '1';
+      btn.dataset.wished = w ? '0' : '1';
+      btn.textContent = w ? '♡' : '♥';
+      btn.style.color = w ? '' : '#c0392b';
+      btn.style.background = w ? '' : 'rgba(192,57,43,0.2)';
+      btn.style.borderColor = w ? '' : '#c0392b';
+    });
+  });
+}
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── GALLERY ──
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if(!grid) return;
+  const items = [
+    {key:'p1',name:'روح فان غوخ',cat:'لوحات يدوية'},
+    {key:'p2',name:'رسالة في ضوء الشمعة',cat:'لوحات يدوية'},
+    {key:'p3',name:'بنت الشرق',cat:'لوحات يدوية'},
+    {key:'p4',name:'نور في الظلام',cat:'لوحات يدوية'},
+    {key:'p5',name:'ربيع باريسي',cat:'لوحات يدوية'},
+    {key:'p6',name:'مسودة العاشقة',cat:'لوحات يدوية'},
+    {key:'p7',name:'ميزان الحقيقة',cat:'لوحات يدوية'},
+    {key:'p8',name:'حصان النجوم',cat:'لوحات يدوية'},
+    {key:'p9',name:'لوتس الروح',cat:'لوحات يدوية'},
+    {key:'p10',name:'عروس الظل',cat:'لوحات يدوية'},
+    {key:'p11',name:'موكب الفرسان',cat:'تصوير فوتوغرافي'},
+    {key:'p12',name:'حضارة على الكارتون',cat:'ديكور'},
+    {key:'p13',name:'نحت الروح',cat:'ديكور'},
+  ];
+  grid.innerHTML = items.map(i => `
+    <div class="gallery-item" onclick="openLightbox('${productImages[i.key]}','${i.name}','${i.cat}')">
+      <img src="${productImages[i.key]}" alt="${i.name}" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-cat">${i.cat}</div>
+        <div class="gallery-label">${i.name}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── LIGHTBOX ──
+function openLightbox(src, name, cat) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxName').textContent = name;
+  document.getElementById('lightboxSub').textContent = cat;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+// ── CART ──
+let cart = [];
+function addToCart(key) {
+  const p = products.find(x => x.key === key);
+  const ex = cart.find(x => x.key === key);
+  if(ex) ex.qty++; else cart.push({...p, qty:1});
+  updateCartUI();
+  showToast('"' + p.nameAr + '" أُضيفت للسلة! 🎨');
+}
+function removeFromCart(key) { cart = cart.filter(x => x.key !== key); updateCartUI(); }
+function updateCartUI() {
+  const count = cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = cart.reduce((s,x)=>s+x.price*x.qty,0).toLocaleString()+' ج.م';
+  const el = document.getElementById('cartItems'), ft = document.getElementById('cartFooter');
+  if(!cart.length){ el.innerHTML='<div class="cart-empty">سلتك فارغة حتى الآن 🎨</div>'; ft.style.display='none'; return; }
+  ft.style.display='block';
+  el.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <div class="cart-item-img"><img src="${productImages[c.key]}" alt="${c.nameAr}"></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.nameAr}</div>
+        <div class="cart-item-price">${c.price.toLocaleString()} ج.م × ${c.qty}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart('${c.key}')">✕</button>
+    </div>
+  `).join('');
+}
+function openCart() { document.getElementById('cartSidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeCart() { document.getElementById('cartSidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+
+// ── TOAST ──
+function showToast(m) { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
+
+// ── MARQUEE ──
+function buildMarquee() {
+  const t=document.getElementById('marqueeTrack');
+  const items=['لوحات يدوية أصيلة','✦','تصوير فني راقي','✦','ديكور مُلهِم','✦','خصم 30% — كود ARTVIBE30','✦','توصيل لجميع المحافظات','✦','ورش فنية أسبوعية','✦','هدايا فنية مميزة','✦','5 خدمات متكاملة','✦'];
+  const d=[...items,...items,...items,...items];
+  t.innerHTML=d.map(i=>`<span${i==='✦'?' class="dot"':''}>${i}</span>`).join('');
+}
+
+// ── PARTICLES ──
+function createParticles() {
+  const c=document.getElementById('particles');
+  for(let i=0;i<22;i++){const p=document.createElement('div');p.className='p';p.style.cssText=`right:${Math.random()*100}%;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*12}s;`;c.appendChild(p);}
+}
+
+// ── COUNTDOWN ──
+function startCountdown() {
+  const end=new Date(Date.now()+(2*86400+14*3600+37*60)*1000);
+  setInterval(()=>{const d=end-Date.now();if(d<0)return;document.getElementById('cdDays').textContent=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('cdHours').textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');document.getElementById('cdMins').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('cdSecs').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');},1000);
+}
+
+// ── CONTACT FORM ──
+function submitForm() {
+  document.getElementById('formSuccess').classList.add('show');
+  setTimeout(()=>document.getElementById('formSuccess').classList.remove('show'),5000);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').style.boxShadow=window.scrollY>60?'0 4px 30px rgba(0,0,0,0.5)':'';
+});
+
+// ── INIT ──
+renderProducts('all');
+renderGallery();
+buildMarquee();
+createParticles();
+startCountdown();
+</script>
+</body>
+</html>

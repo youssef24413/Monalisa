@@ -1,0 +1,381 @@
+
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-info">
+    <div class="lightbox-name" id="lightboxName"></div>
+    <div class="lightbox-sub" id="lightboxSub"></div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><div class="cart-title">🛒 سلة المشتريات</div><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty">سلتك فارغة حتى الآن</div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span class="cart-total-label">الإجمالي</span><span class="cart-total-val" id="cartTotal">0 ج.م</span></div>
+    <button class="checkout-btn">إتمام الشراء ←</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo" onclick="showPage('home');return false;">
+    <img src="BASE64_IMAGE" alt="Logo" class="logo-img">
+    <div class="nav-brand">Mona Lisa<span>ArtVibe Studio</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#" class="active" id="nav-home" onclick="showPage('home');return false;">🏠 الرئيسية</a></li>
+    <li><a href="#" id="nav-about" onclick="showPage('about');return false;">✨ من نحن</a></li>
+    <li><a href="#" id="nav-shop" onclick="showPage('shop');return false;">🛍️ المتجر</a></li>
+    <li><a href="#" id="nav-gallery" onclick="showPage('gallery');return false;">🖼️ المعرض</a></li>
+    <li><a href="#" id="nav-contact" onclick="showPage('contact');return false;">📩 تواصل</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()">🛒 السلة (<span id="cartCount">0</span>)</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">☰</button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showPage('home');toggleMobileNav();return false;">الرئيسية</a>
+  <a href="#" onclick="showPage('about');toggleMobileNav();return false;">من نحن</a>
+  <a href="#" onclick="showPage('shop');toggleMobileNav();return false;">المتجر</a>
+  <a href="#" onclick="showPage('gallery');toggleMobileNav();return false;">المعرض</a>
+  <a href="#" onclick="showPage('contact');toggleMobileNav();return false;">تواصل معنا</a>
+</div>
+
+<!-- ═══════════ PAGE: HOME ═══════════ -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <section class="hero">
+    <img src="BASE64_IMAGE" alt="" class="hero-bg">
+    <div class="hero-grad"></div>
+    <div class="hero-grad2"></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-mona"><img src="BASE64_IMAGE" alt="Mona Lisa"><div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--dark) 100%);"></div></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">ArtVibe Studio — Cairo, Egypt — Est. 2020</div>
+      <h1 class="hero-title">حيث تتكلم<br><em>اللوحات</em></h1>
+      <p class="hero-sub">أعمال يدوية أصيلة — لوحات، تصوير فني وديكور مُلهِم. كل قطعة قصة تُروى بالفرشاة والألوان.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-gold" onclick="showPage('shop');return false;">تصفّح المجموعة</a>
+        <a href="#" class="btn-outline" onclick="showPage('about');return false;">قصتنا</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">13+</div><div class="stat-label">لوحة أصلية</div></div>
+        <div><div class="stat-num">840+</div><div class="stat-label">عميل سعيد</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-label">يدوي أصيل</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-band"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- Featured Works -->
+  <section class="section" style="background:var(--dark2);">
+    <div class="section-header">
+      <div class="eyebrow">أبرز الأعمال</div>
+      <h2 class="sec-title">من <em>قلب المجموعة</em></h2>
+      <p class="sec-sub">اختيارات مميزة تجسد روح الاستوديو — فن حقيقي لأناس حقيقيين.</p>
+    </div>
+    <div class="featured-grid container">
+      <div class="feat-card wide" onclick="showPage('gallery');return false;" style="cursor:pointer;">
+        <img src="BASE64_IMAGE" alt="ميزان الحقيقة">
+        <div class="feat-overlay"></div>
+        <button class="feat-shop-btn" onclick="event.stopPropagation();showPage('shop');">تسوّق الآن</button>
+        <div class="feat-card-info"><div class="feat-cat">لوحات يدوية</div><div class="feat-name">ميزان الحقيقة</div><div class="feat-price">18,000 ج.م</div></div>
+      </div>
+      <div class="feat-card" onclick="showPage('gallery');return false;" style="cursor:pointer;">
+        <img src="BASE64_IMAGE" alt="عروس الظل">
+        <div class="feat-overlay"></div>
+        <button class="feat-shop-btn" onclick="event.stopPropagation();showPage('shop');">تسوّق الآن</button>
+        <div class="feat-card-info"><div class="feat-cat">لوحات يدوية</div><div class="feat-name">عروس الظل</div><div class="feat-price">12,000 ج.م</div></div>
+      </div>
+      <div class="feat-card" onclick="showPage('gallery');return false;" style="cursor:pointer;">
+        <img src="BASE64_IMAGE" alt="رسالة في ضوء الشمعة">
+        <div class="feat-overlay"></div>
+        <button class="feat-shop-btn" onclick="event.stopPropagation();showPage('shop');">تسوّق الآن</button>
+        <div class="feat-card-info"><div class="feat-cat">لوحات يدوية</div><div class="feat-name">رسالة في ضوء الشمعة</div><div class="feat-price">15,000 ج.م</div></div>
+      </div>
+      <div class="feat-card" onclick="showPage('gallery');return false;" style="cursor:pointer;">
+        <img src="BASE64_IMAGE" alt="حصان النجوم">
+        <div class="feat-overlay"></div>
+        <button class="feat-shop-btn" onclick="event.stopPropagation();showPage('shop');">تسوّق الآن</button>
+        <div class="feat-card-info"><div class="feat-cat">لوحات يدوية</div><div class="feat-name">حصان النجوم</div><div class="feat-price">7,200 ج.م</div></div>
+      </div>
+      <div class="feat-card" onclick="showPage('gallery');return false;" style="cursor:pointer;">
+        <img src="BASE64_IMAGE" alt="حضارة على الكارتون">
+        <div class="feat-overlay"></div>
+        <button class="feat-shop-btn" onclick="event.stopPropagation();showPage('shop');">تسوّق الآن</button>
+        <div class="feat-card-info"><div class="feat-cat">ديكور</div><div class="feat-name">حضارة على الكارتون</div><div class="feat-price">22,000 ج.م</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Strip -->
+  <section class="offer-strip">
+    <div class="offer-strip-inner">
+      <div style="display:inline-block;background:var(--dark);color:var(--gold);font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;padding:0.35rem 1rem;text-transform:uppercase;margin-bottom:1.2rem;">⚡ عرض محدود</div>
+      <div class="offer-title">تخفيضات الصيف — حتى 40% خصم</div>
+      <div class="offer-sub">حوّل جدرانك إلى معرض فني بأسعار استثنائية</div>
+      <div class="offer-code"><span class="offer-code-lbl">كود الخصم</span><span class="offer-code-val">ARTVIBE30</span></div>
+      <div class="countdown">
+        <div class="cd-item"><div class="cd-num" id="cdDays">02</div><div class="cd-lbl">يوم</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><div class="cd-num" id="cdHours">14</div><div class="cd-lbl">ساعة</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><div class="cd-num" id="cdMins">37</div><div class="cd-lbl">دقيقة</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">ثانية</div></div>
+      </div>
+      <a href="#" class="btn-dark" onclick="showPage('shop');return false;">تسوّق الآن ←</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:var(--dark3);">
+    <div class="section-header">
+      <div class="eyebrow">آراء العملاء</div>
+      <h2 class="sec-title">يحبنا <em>الجميع</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"اللوحة وصلت معبأة بشكل رائع، وجودة الرسم تفوق التوقعات. حسيت إني اشتريت تحفة فنية حقيقية مش مجرد ديكور."</p><div class="testi-author"><div class="author-av">ن</div><div><div class="author-name">نور الهدى</div><div class="author-loc">القاهرة</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"طلبت 'بنت الشرق' لأمي كهدية ميلاد، بكت من الجمال! التفاصيل والألوان ببساطة مذهلة. هطلب تاني بالتأكيد."</p><div class="testi-author"><div class="author-av">س</div><div><div class="author-name">سارة محمود</div><div class="author-loc">الإسكندرية</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"اشتريت لوحة 'ميزان الحقيقة' — كلما نظرتها اكتشفت تفصيلة جديدة. الرمزية عميقة والجودة لا تُصدق."</p><div class="testi-author"><div class="author-av">ك</div><div><div class="author-name">كريم عادل</div><div class="author-loc">الجيزة</div></div></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ PAGE: ABOUT ═══════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="eyebrow">قصتنا</div>
+    <h1 class="about-hero-title">الفن <em>رسالتنا</em><br>وصنعة أيدينا</h1>
+    <p class="about-hero-sub">من قلب القاهرة إلى جدران بيتك — نؤمن أن الفن الحقيقي يتكلم بلا كلام.</p>
+    <div class="divider"></div>
+  </div>
+
+  <section class="section" style="background:var(--dark);">
+    <div class="about-story container">
+      <div class="about-img-wrap">
+        <img src="BASE64_IMAGE" alt="Studio" class="about-img">
+        <div class="about-img-border"></div>
+        <div class="about-badge"><div class="big">5★</div><div class="small">Rated</div></div>
+      </div>
+      <div class="about-text-col">
+        <div class="eyebrow">من نحن</div>
+        <h2 class="about-h2">مُلهَمون بـ <em>المايسترو</em><br>صانعون بأيدي المبدعين</h2>
+        <p class="about-body">Mona Lisa ArtVibe Studio وُلد من عشق الجمال الخالد والحرفة المعاصرة. كل عمل في مجموعتنا يُنفَّذ بيد الفنان — يردد روح ليوناردو دافنشي بلغة بصرية حديثة.</p>
+        <p class="about-body">بدأنا رحلتنا عام 2020 بلوحة واحدة في أتيليه صغير، واليوم نفخر بخدمة أكثر من 840 عميلاً في مصر والعالم العربي، وكل قطعة تحمل توقيعنا الخاص.</p>
+        <div class="feat-list">
+          <div class="feat-row"><span class="feat-icon">🎨</span><span class="feat-txt">لوحات أصلية 100% بتوقيع الفنان</span></div>
+          <div class="feat-row"><span class="feat-icon">📸</span><span class="feat-txt">تصوير فني إيديشن محدود — مُوقَّع</span></div>
+          <div class="feat-row"><span class="feat-icon">🏺</span><span class="feat-txt">ديكور مُلهِم لمساحات استثنائية</span></div>
+          <div class="feat-row"><span class="feat-icon">🚚</span><span class="feat-txt">توصيل آمن لجميع محافظات مصر</span></div>
+          <div class="feat-row"><span class="feat-icon">🎁</span><span class="feat-txt">تغليف فاخر وشهادة أصالة مع كل عمل</span></div>
+        </div>
+        <a href="#" class="btn-gold" onclick="showPage('shop');return false;">تصفّح المجموعة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section" style="background:var(--dark2);">
+    <div class="section-header">
+      <div class="eyebrow">قيمنا</div>
+      <h2 class="sec-title">ما <em>يميزنا</em></h2>
+    </div>
+    <div class="values-grid container">
+      <div class="value-card"><span class="value-icon">🎨</span><div class="value-title">الأصالة</div><div class="value-desc">كل عمل أصيل 100% — لا طباعة ولا تكرار. توقيع الفنان ضامن فرادة ما تملكه.</div></div>
+      <div class="value-card"><span class="value-icon">💎</span><div class="value-title">الجودة</div><div class="value-desc">خامات من أعلى درجات الجودة — كانفاس قطني، ألوان زيتية احترافية، إطارات من الخشب الطبيعي.</div></div>
+      <div class="value-card"><span class="value-icon">❤️</span><div class="value-title">الشغف</div><div class="value-desc">كل فرشاة ورقة تنبع من قلب فنان يعيش فنه، ويضع روحه في كل قطعة يُنجزها.</div></div>
+      <div class="value-card"><span class="value-icon">🤝</span><div class="value-title">الثقة</div><div class="value-desc">شهادة أصالة مع كل عمل، وضمان الرضا التام أو استرداد كامل المبلغ.</div></div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section" style="background:var(--dark);">
+    <div class="section-header">
+      <div class="eyebrow">فريقنا</div>
+      <h2 class="sec-title">العقول <em>المبدعة</em></h2>
+    </div>
+    <div class="team-grid container">
+      <div class="team-card"><div class="team-avatar">👨‍🎨</div><div class="team-name">أحمد السيد</div><div class="team-role">المؤسس والرسام الرئيسي</div><div class="team-bio">خريج كلية الفنون الجميلة — متخصص في الزيتي والأكريليك مع أسلوب يمزج بين التراث وآفاق التعبيرية الحديثة.</div></div>
+      <div class="team-card"><div class="team-avatar">👩‍🎨</div><div class="team-name">مريم خالد</div><div class="team-role">فنانة البورتريه والمائية</div><div class="team-bio">بورتريهاتها تأسر الروح قبل العين — تؤمن أن الوجه البشري هو اللوحة الأعمق في التاريخ.</div></div>
+      <div class="team-card"><div class="team-avatar">📸</div><div class="team-name">يوسف عمران</div><div class="team-role">مصور فني ومخرج بصري</div><div class="team-bio">يرى العالم من خلف عدسته بطريقة شاعرية نادرة — أعماله إيديشن محدود تُقتنى وتُهدى.</div></div>
+      <div class="team-card"><div class="team-avatar">🏺</div><div class="team-name">نهى إبراهيم</div><div class="team-role">مصممة الديكور والإطارات</div><div class="team-bio">تُحول الجدران إلى قصص — خبرة 8 سنوات في تصميم المساحات وإطارات الإبداع الفاخرة.</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ PAGE: SHOP ═══════════ -->
+<div class="page" id="page-shop">
+  <div class="shop-hero">
+    <div class="eyebrow">المتجر</div>
+    <h1 class="sec-title" style="font-size:clamp(2.2rem,4.5vw,3.5rem);">اختر <em>تحفتك الخاصة</em></h1>
+    <p class="sec-sub">كل لوحة تُباع مرة واحدة فقط — اقتنِ قبل أن يسبقك غيرك</p>
+    <div class="divider"></div>
+    <div class="filter-tabs" id="filterTabs" style="margin-top:1.5rem;">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">الكل (13)</button>
+      <button class="filter-btn" onclick="filterProducts('artwork',this)">🎨 لوحات يدوية</button>
+      <button class="filter-btn" onclick="filterProducts('photo',this)">📸 تصوير فوتوغرافي</button>
+      <button class="filter-btn" onclick="filterProducts('decor',this)">🏺 ديكور</button>
+    </div>
+  </div>
+  <section class="section" style="background:var(--dark);padding-top:3rem;">
+    <div class="products-grid container" id="productsGrid"></div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" style="background:var(--dark2);">
+    <div class="section-header">
+      <div class="eyebrow">خدماتنا</div>
+      <h2 class="sec-title">نُقدّم <em>أكثر من لوحة</em></h2>
+      <p class="sec-sub">من الرسم المخصص إلى التركيب في مساحتك — معنا تجربة فنية متكاملة.</p>
+    </div>
+    <div class="services-grid container">
+      <div class="service-card"><span class="service-icon">🖼️</span><div class="service-title">لوحات مخصصة (كوميشن)</div><div class="service-desc">ارسم فكرتك وإحنا ننفذها — بورتريهات، مناظر طبيعية، أعمال تجريدية، وكل ما تخيل. التسليم خلال 2–4 أسابيع.</div><div class="service-price">تبدأ من 3,000 ج.م</div></div>
+      <div class="service-card"><span class="service-icon">📦</span><div class="service-title">هدايا فنية مُغلَّفة</div><div class="service-desc">تغليف فاخر بالورق الكرافت والشريط الذهبي — رسالة شخصية، وشهادة أصالة. الهدية الأميز للمناسبات.</div><div class="service-price">مجاناً مع كل طلب فوق 5,000 ج.م</div></div>
+      <div class="service-card"><span class="service-icon">🏠</span><div class="service-title">استشارة تصميم داخلي</div><div class="service-desc">فريقنا يزور مساحتك أو يتواصل معك عبر الفيديو ويختار الأعمال المناسبة لألوان وأبعاد غرفتك.</div><div class="service-price">250 ج.م — تُخصم من قيمة الطلب</div></div>
+      <div class="service-card"><span class="service-icon">🖼️</span><div class="service-title">تأطير وتركيب احترافي</div><div class="service-desc">إطارات خشب طبيعي بأبعاد مخصصة — تركيب في بيتك بأيدي فريقنا المتخصص، مع ضمان التثبيت الصحيح.</div><div class="service-price">تبدأ من 800 ج.م</div></div>
+      <div class="service-card"><span class="service-icon">🎓</span><div class="service-title">ورش فن للمبتدئين</div><div class="service-desc">جلسات رسم أسبوعية في الأتيليه — أكريليك، مائي، رسم بالرصاص. مناسب لكل الأعمار من 10 سنوات.</div><div class="service-price">450 ج.م / جلسة — 1,500 ج.م / شهر</div></div>
+      <div class="service-card"><span class="service-icon">🏢</span><div class="service-title">فن المساحات التجارية</div><div class="service-desc">مطاعم، فنادق، مكاتب — نُصمم ونُنفذ أعمالاً فنية بأبعاد كبيرة تعكس هوية علامتك التجارية.</div><div class="service-price">بالاتفاق حسب المساحة</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ PAGE: GALLERY ═══════════ -->
+<div class="page" id="page-gallery">
+  <div class="gallery-hero">
+    <div class="eyebrow">المعرض</div>
+    <h1 class="sec-title" style="font-size:clamp(2.2rem,4.5vw,3.5rem);">جولة في <em>عالمنا البصري</em></h1>
+    <p class="sec-sub">13 عملاً فنياً — كل واحد قصة، كل واحد روح. انقر على أي لوحة للتكبير.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-masonry" id="galleryGrid"></div>
+</div>
+
+<!-- ═══════════ PAGE: CONTACT ═══════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <div class="eyebrow">تواصل معنا</div>
+    <h1 class="sec-title" style="font-size:clamp(2.2rem,4.5vw,3.5rem);">يسعدنا <em>سماعك</em></h1>
+    <p class="sec-sub">سواء كنت تريد طلب لوحة أو استشارة أو مجرد نقاش حول الفن — نحن هنا.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow" style="justify-content:flex-start;"><span style="width:28px;height:1px;background:var(--gold);display:block;"></span>معلومات التواصل</div>
+      <h2 class="contact-info-title">نحن في <em>القاهرة</em><br>ونصل للجميع</h2>
+      <p class="contact-info-sub">فريقنا متاح من السبت إلى الخميس — 10 صباحاً حتى 8 مساءً. نرد على كل رسالة خلال 24 ساعة.</p>
+      <div class="contact-items">
+        <div class="contact-item"><span class="contact-icon">📍</span><div><div class="contact-item-title">العنوان</div><div class="contact-item-val">المعادي، القاهرة، مصر</div></div></div>
+        <div class="contact-item"><span class="contact-icon">📱</span><div><div class="contact-item-title">واتساب / هاتف</div><div class="contact-item-val" dir="ltr">+20 100 000 0000</div></div></div>
+        <div class="contact-item"><span class="contact-icon">📧</span><div><div class="contact-item-title">البريد الإلكتروني</div><div class="contact-item-val">hello@monalisaart.eg</div></div></div>
+        <div class="contact-item"><span class="contact-icon">🕐</span><div><div class="contact-item-title">ساعات العمل</div><div class="contact-item-val">السبت – الخميس: 10ص – 8م</div></div></div>
+      </div>
+      <div class="social-links">
+        <a class="social-link" title="Instagram">📷</a>
+        <a class="social-link" title="Facebook">💬</a>
+        <a class="social-link" title="TikTok">🎵</a>
+        <a class="social-link" title="YouTube">▶️</a>
+        <a class="social-link" title="WhatsApp">📱</a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">أرسل رسالتك</div>
+      <div class="form-sub">نرد على كل رسالة خلال 24 ساعة — ووعد!</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">الاسم الكريم</label><input class="form-input" type="text" placeholder="اسمك الكريم"></div>
+        <div class="form-group"><label class="form-label">رقم الهاتف</label><input class="form-input" type="tel" placeholder="+20 ..."></div>
+      </div>
+      <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input class="form-input" type="email" placeholder="email@example.com"></div>
+      <div class="form-group">
+        <label class="form-label">موضوع الرسالة</label>
+        <select class="form-select form-input">
+          <option>طلب لوحة مخصصة (كوميشن)</option>
+          <option>استفسار عن منتج</option>
+          <option>استشارة تصميم داخلي</option>
+          <option>ورش فنية</option>
+          <option>شراكة أو تعاون</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">رسالتك</label><textarea class="form-textarea" placeholder="اكتب رسالتك هنا — كل التفاصيل تساعدنا نخدمك أحسن..."></textarea></div>
+      <button class="form-submit" onclick="submitForm()">إرسال الرسالة ✉️</button>
+      <div class="form-success" id="formSuccess">✅ تم استلام رسالتك! سنرد عليك قريباً جداً.</div>
+    </div>
+  </div>
+
+  <div class="map-placeholder container" style="margin-bottom:4rem;">
+    <span>📍</span>
+    <span style="font-size:1rem;font-family:'Tajawal',sans-serif;">Mona Lisa ArtVibe Studio — المعادي، القاهرة</span>
+    <span style="font-size:0.8rem;font-family:'Space Mono',monospace;opacity:0.5;">خريطة جوجل ستُضاف هنا</span>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-strip" id="newsletterSection">
+  <div class="eyebrow">ابق على اطلاع</div>
+  <h2 class="sec-title" style="font-size:clamp(1.6rem,3vw,2.4rem);">انضم لـ <em>مجتمع ArtVibe</em></h2>
+  <p class="sec-sub" style="margin-top:0.5rem;">احصل على أول إشعار بالأعمال الجديدة وعروض حصرية</p>
+  <div style="display:flex;justify-content:center;">
+    <div class="newsletter-form">
+      <button class="newsletter-submit">اشترك الآن</button>
+      <input type="email" class="newsletter-input" placeholder="بريدك الإلكتروني">
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap">
+        <img src="BASE64_IMAGE" alt="" class="footer-logo-img">
+        <div class="footer-brand-n">Mona Lisa<span>ArtVibe Studio</span></div>
+      </div>
+      <p class="footer-desc">نحول المساحات إلى تجارب بصرية من خلال الفن الأصيل المصنوع بيد المبدعين المصريين. كل لوحة رسالة، وكل إطار نافذة لعالم أجمل.</p>
+    </div>
+    <div class="footer-col"><h4>الموقع</h4><ul>
+      <li><a href="#" onclick="showPage('home');return false;">الرئيسية</a></li>
+      <li><a href="#" onclick="showPage('about');return false;">من نحن</a></li>
+      <li><a href="#" onclick="showPage('shop');return false;">المتجر</a></li>
+      <li><a href="#" onclick="showPage('gallery');return false;">المعرض</a></li>
+      <li><a href="#" onclick="showPage('contact');return false;">تواصل</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>الخدمات</h4><ul>
+      <li><a href="#">كوميشن مخصص</a></li>
+      <li><a href="#">هدايا فنية</a></li>
+      <li><a href="#">استشارة تصميم</a></li>
+      <li><a href="#">ورش فنية</a></li>
+      <li><a href="#">فن المساحات</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>تواصل</h4><ul>
+      <li><a href="#">📱 WhatsApp</a></li>
+      <li><a href="#">📷 Instagram</a></li>
+      <li><a href="#">💬 Facebook</a></li>
+      <li><a href="#">📧 hello@monalisaart.eg</a></li>
+      <li><a href="#">📍 المعادي، القاهرة</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Mona Lisa ArtVibe Studio — جميع الحقوق محفوظة</span>
+    <div class="pay-icons"><span class="pay-icon">Visa</span><span class="pay-icon">MC</span><span class="pay-icon">Fawry</span><span class="pay-icon">Instapay</span><span class="pay-icon">Cash</span></div>
+  </div>
+</footer>
+
